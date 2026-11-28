@@ -91,12 +91,12 @@ export function LineDraw({ data, series, format = (n) => n.toLocaleString(), axi
 }
 
 /**
- * Horizontal bars that grow when visible. items = [{ label, value, note? }]
+ * Horizontal bars that grow when visible. items = [{ label, value, display? }]
  * `highlight` = label to emphasise.
  */
-export function BarRace({ items, format = (n) => n.toLocaleString(), title, caption, highlight }) {
+export function BarRace({ items, format = (n) => n.toLocaleString(), title, caption, highlight, max: fixedMax }) {
   const ref = useRef(null)
-  const max = Math.max(...items.map((i) => i.value))
+  const max = fixedMax ?? Math.max(...items.map((i) => i.value))
   useAnime(ref, (root) => {
     const bars = root.querySelectorAll('.br-fill')
     if (prefersReduced()) return
@@ -111,7 +111,7 @@ export function BarRace({ items, format = (n) => n.toLocaleString(), title, capt
           <li key={it.label} className={it.label === highlight ? 'is-hi' : ''}>
             <span className="br-label">{it.label}</span>
             <span className="br-track"><span className="br-fill" style={{ width: `${(it.value / max) * 100}%` }} /></span>
-            <span className="br-val mono">{format(it.value)}</span>
+            <span className="br-val mono">{it.display ?? format(it.value)}</span>
           </li>
         ))}
       </ul>

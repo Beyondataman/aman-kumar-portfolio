@@ -159,7 +159,7 @@
 .br-track { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); overflow: hidden; }
 .br-fill { display: block; height: 100%; border-radius: 6px; background: rgba(255, 255, 255, 0.22); transform-origin: left; }
 .is-hi .br-fill { background: linear-gradient(90deg, rgba(143, 168, 255, 0.35), var(--accent)); }
-.br-val { text-align: right; font-size: 0.78rem; }
+.br-val { text-align: right; font-size: 0.78rem; white-space: nowrap; }
 .t-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
 .t-stat { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(14, 15, 18, 0.6); }
 .t-stat-v { font: 800 clamp(2.3rem, 4vw, 3.6rem)/1 var(--f-display); letter-spacing: -0.05em; background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -175,10 +175,13 @@
   .t-hero-aside { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
   .cs-body { grid-template-columns: 1fr; }
   .cs-rail { display: none; }
-  .t-bars li { grid-template-columns: 110px minmax(0, 1fr) 60px; gap: 10px; font-size: 0.8rem; }
+  .t-bars li { grid-template-columns: 110px minmax(0, 1fr) 72px; gap: 10px; font-size: 0.8rem; }
 }
 @media (max-width: 640px) {
   .t-grid { grid-template-columns: 1fr; }
+  .t-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-stat { padding: 16px; }
+  .t-stat-l { font-size: 0.82rem; }
   .t-hero { padding: 3vh 0 6vh; }
   .t-hero--xl { min-height: 70vh; }
   .t-chart { padding: 16px 12px 12px; }

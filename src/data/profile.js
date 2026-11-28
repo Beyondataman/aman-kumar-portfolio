@@ -7,6 +7,10 @@
  * clearly-marked "to be added" states, never as facts.
  */
 
+import tedxWebsite from '../assets/screenshots/tedx-website.webp'
+import tedxTicketGold from '../assets/screenshots/tedx-ticket-gold.webp'
+import tedxTicketFlow from '../assets/screenshots/tedx-ticket-flow.webp'
+
 export const TODO = (label) => ({ todo: true, label })
 export const isTodo = (v) => v && typeof v === 'object' && v.todo === true
 
@@ -71,7 +75,7 @@ export const skillGroups = [
     title: 'BI & Visualisation',
     caption: 'Turning tables into decisions',
     skills: [
-      { id: 'excel', name: 'Advanced Excel', level: 'applied', note: 'Lookups, pivots, modelling and reporting workbooks.', evidence: TODO('A workbook or coursework deliverable built in Excel') },
+      { id: 'excel', name: 'Advanced Excel', level: 'applied', note: 'Lookups, pivots, modelling and reporting workbooks.', evidence: [{ label: 'TEDxISME ticket emails & check-in', to: '/projects/tedxisme' }] },
       { id: 'powerbi', name: 'Power BI', level: 'practicing', note: 'Data models, DAX measures and interactive reports.', evidence: TODO('A Power BI report you built') },
       { id: 'tableau', name: 'Tableau', level: 'learning', note: 'Visual analytics and dashboard storytelling.', evidence: TODO('A Tableau dashboard or course') },
     ],
@@ -115,20 +119,20 @@ export const experienceGroups = [
     items: [
       {
         id: 'tedx',
-        title: 'TEDxISME technology project',
-        text: 'Technology behind the TEDxISME event.',
+        title: 'TEDxISME 2026 — event technology',
+        text: 'Website, ticket emails and the D-day check-in system for TEDxISME Bangalore (28 Nov 2026).',
         projectId: 'tedxisme',
       },
       {
         id: 'web',
-        title: 'Website & backend development',
-        text: 'Building the website and its backend.',
+        title: 'Event website',
+        text: 'Monitored the TEDxISME website and made changes as the team asked.',
         projectId: 'tedxisme',
       },
       {
         id: 'ticketing',
-        title: 'Registration & ticketing workflows',
-        text: 'Attendee registration and ticketing flows.',
+        title: 'Ticketing & check-in',
+        text: 'Automated Gold/Silver ticket emails and a live check-in sheet for 143 attendees.',
         projectId: 'tedxisme',
       },
       {
@@ -148,27 +152,50 @@ export const experienceGroups = [
 export const projects = {
   tedxisme: {
     id: 'tedxisme',
-    title: 'TEDxISME — Technology & Ticketing Platform',
-    short: 'TEDxISME Platform',
+    title: 'TEDxISME 2026: Ticketing & *Live Check-in*',
+    short: 'TEDxISME 2026',
     cta: 'Explore TEDx Project',
-    kicker: 'Event technology',
+    kicker: 'Event technology · 28 Nov 2026',
     overview:
-      'The technology project behind TEDxISME: the event website, its backend, and the registration and ticketing workflows attendees use to sign up.',
-    problem: TODO('The problem the platform solved (e.g. manual registrations, ticket verification, attendee communication)'),
-    role: TODO('Your exact role and responsibilities on the project'),
-    technologies: TODO('Frameworks, languages, database, hosting and payment / ticketing services used'),
+      'TEDxISME Bangalore, "Invisible Barriers", held on 28 November 2026 at the ISME Auditorium. I looked after the event website before the day, automated the Gold and Silver ticket emails, and designed the check-in system the registration desks ran on the day.',
+    problem:
+      'Registration at college events usually runs on a printed list: someone searches for each name and writes it down while the queue grows, and the certificate and ID-card desks wait on that list. ' +
+      'We had 136 pre-registered attendees in two ticket tiers, late registrations who were not on the list yet, and a registration window of 8:15 to 11:00, so check-in had to be fast, accurate and visible to every desk at once.',
+    role: 'Before the event: monitored the website and made changes as the team asked, and set up the automated ticket emails. On the day: proposed and built the check-in sheet, and ran the Silver check-in desk.',
+    technologies: 'HTML, CSS, JavaScript, PayU payment link, Power Automate, Excel Online, Google Sheets.',
     implementation: [
-      { title: 'Website', text: 'Public event site.', detail: TODO('Pages, content management, design decisions') },
-      { title: 'Backend', text: 'Server-side logic and data storage.', detail: TODO('Architecture, data model, APIs') },
-      { title: 'Registration & ticketing', text: 'Attendee sign-up and ticket flow.', detail: TODO('Steps from sign-up to entry, e.g. confirmation emails, QR check-in') },
+      { title: 'Event website', text: 'The public site for the event: theme, speakers, schedule, organisers, sponsors and FAQs. I monitored it before the event and made changes as the team asked.' },
+      { title: 'Payments', text: 'A serverless payment and ticketing backend was built first, but the payment provider (PayU) did not issue API keys, so we switched to a PayU payment link with an attendee form and removed the backend.' },
+      { title: 'Ticket emails', text: 'A Power Automate flow reads the paid list from Excel Online and emails every attendee their personalised Gold or Silver ticket PDF with the matching message, in one run instead of one email at a time.' },
+      { title: 'Check-in sheet', text: 'A pre-filled Google Sheet with Gold and Silver tabs listing every registered name, a tick box per person, check-in time filled in automatically, a quick search, a live dashboard, and an Extras tab for late registrations whose names were not on the list.' },
+      { title: 'On the day', text: 'Desks ticked people off instead of writing names. A live view on an iPad kept the two volunteers writing certificates and ID cards on the same list in real time, so the queue never stalled.' },
     ],
-    status: TODO('Project status (live, completed, archived) and dates'),
+    status: 'Completed: event held on 28 Nov 2026.',
+    // totals only; attendee names and contact details stay private
+    stats: [
+      { value: 143, label: 'Registered, including late registrations' },
+      { value: 126, label: 'Checked in on the day' },
+      { value: 88, label: 'Turn-up', suffix: '%' },
+      { value: 7, label: 'Late registrations added at the desk' },
+    ],
+    tiers: [
+      { label: 'Gold', value: 29, of: 34 },
+      { label: 'Silver', value: 90, of: 102 },
+      { label: 'Late registrations', value: 7, of: 7 },
+    ],
+    outcome:
+      'Check-in ran much faster than last year. Ticking a pre-filled list replaced writing every name by hand, and the live sheet kept the certificate and ID-card desks in sync, so the queue kept moving through the whole registration window. ' +
+      '126 of 143 registered attendees were checked in (88%).',
+    privacy: 'Attendee names and contact details are kept private; only totals are shown.',
     screenshots: [
-      { caption: 'Landing page', src: null },
-      { caption: 'Registration flow', src: null },
-      { caption: 'Ticket / check-in view', src: null },
+      { caption: 'Event website (tedx.isme.in)', src: tedxWebsite },
+      { caption: 'Gold ticket design (each attendee received a personalised copy)', src: tedxTicketGold },
+      { caption: 'Power Automate flow that sent the ticket emails', src: tedxTicketFlow },
     ],
-    links: { github: TODO('GitHub repository'), live: TODO('Live URL') },
+    links: {
+      live: { label: 'Event website', href: 'https://tedx.isme.in' },
+      github: { label: 'Website code (GitHub)', href: 'https://github.com/BeastBeyond/TedxISME' },
+    },
   },
   'linux-lab': {
     id: 'linux-lab',
@@ -178,7 +205,7 @@ export const projects = {
     kicker: 'Systems experimentation',
     overview: 'An ongoing space for hands-on experimentation with Linux and technology.',
     problem: TODO('What you set out to learn or build'),
-    role: 'Self-directed — sole builder and operator.',
+    role: 'Self-directed: sole builder and operator.',
     technologies: TODO('Distributions, tools and services you have worked with'),
     implementation: [
       { title: 'Environment', text: 'Machines, VMs or containers used.', detail: TODO('Your setup') },
@@ -190,7 +217,7 @@ export const projects = {
   },
   portfolio: {
     id: 'portfolio',
-    title: 'This Site — Portfolio + Analytics Hall',
+    title: 'This Site: Portfolio + Analytics Hall',
     short: 'This Site',
     cta: 'Explore This Build',
     kicker: 'Web · 3D · Analytics',
@@ -207,7 +234,7 @@ export const projects = {
       { title: 'Lazy analytics', text: 'The Hall, the dashboards and the charting library load only when a visitor goes there.' },
       { title: 'Adaptive quality', text: 'Resolution and post-processing scale with measured frame rate; rendering pauses when nothing moves.' },
     ],
-    status: 'Live — first case study (NVIDIA) published.',
+    status: 'Live: first case study (NVIDIA) published.',
     screenshots: [],
     links: { github: TODO('GitHub repository'), live: null },
   },
@@ -251,7 +278,7 @@ export const home = {
   bioNote: 'PGDM Business Analytics · ISME Bengaluru · 2026–28',
   // rows of the skill marquee (alternate directions)
   stack: [
-    ['Python', 'SQL', 'Advanced Excel', 'Power BI', 'DAX', 'Tableau', 'Pivot tables', 'Data cleaning'],
+    ['Python', 'SQL', 'Advanced Excel', 'Power BI', 'DAX', 'Tableau', 'Pivot tables', 'Data cleaning', 'Power Automate', 'Google Sheets'],
     ['Statistical Analysis', 'Financial Analysis', 'Market Research', 'Business Analytics', 'Reading filings', 'Ratios & margins', 'Growth analysis'],
     ['Linux', 'Command line', 'React', 'Three.js', 'Vite', 'Recharts', 'Git', 'GitHub'],
   ],
@@ -281,8 +308,8 @@ export const home = {
     },
     {
       id: 'web', title: 'Web & Event Technology',
-      bullets: ['Event website & backend (TEDxISME)', 'Registration & ticketing workflows', 'This site — React, Three.js, Vite'],
-      text: 'Building the tools around the analysis, from an event platform to this portfolio.',
+      bullets: ['Event website updates (TEDxISME)', 'Ticket email automation (Power Automate)', 'Live check-in for 143 attendees (Google Sheets)', 'This site — React, Three.js, Vite'],
+      text: 'Building the tools around the analysis, from event check-in to this portfolio.',
       cta: { label: 'View the TEDxISME project', to: '/projects/tedxisme' },
     },
     {
@@ -298,8 +325,8 @@ export const home = {
     { id: 'nvidia', to: '/hall', title: 'NVIDIA *case*', sub: 'From graphics to AI', media: 'chart',
       text: "An interactive case study of NVIDIA's FY22–FY26 growth — revenue mix, margins, geography and customer concentration — with every figure sourced from the company's filings.",
       links: [{ label: 'Analytics Hall', to: '/hall' }] },
-    { id: 'tedxisme', to: '/projects/tedxisme', title: 'TEDxISME', sub: 'Event platform', media: 'ticket',
-      text: 'The technology behind TEDxISME: the event website, its backend, and the registration and ticketing workflows attendees use to sign up.',
+    { id: 'tedxisme', to: '/projects/tedxisme', title: 'TEDxISME', sub: 'Ticketing & check-in', media: 'ticket',
+      text: 'Event tech for TEDxISME 2026, "Invisible Barriers": automated Gold and Silver ticket emails, and a live check-in sheet that got 126 of 143 attendees through registration much faster than last year.',
       links: [{ label: 'Project details', to: '/projects/tedxisme' }] },
     { id: 'linux-lab', to: '/projects/linux-lab', title: 'LINUX *lab*', sub: 'Systems experiments', media: 'terminal',
       text: 'An ongoing space for hands-on experimentation with Linux and technology.',

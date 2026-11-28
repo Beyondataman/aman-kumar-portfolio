@@ -123,9 +123,12 @@ img { max-width: 100%; display: block; }
 .impl-n { color: var(--accent); padding-top: 4px; }
 .impl h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .impl p { margin: 0 0 4px; }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.shot:first-child:has(img) { grid-column: 1 / -1; }
 .shot { margin: 0; }
-.shot img, .shot-empty { aspect-ratio: 16 / 10; width: 100%; border-radius: 10px; object-fit: cover; }
+.shot-empty { aspect-ratio: 16 / 10; width: 100%; border-radius: 10px; }
+.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #0b0b0d; }
+.proj-privacy { font-size: 0.82rem; margin: -4px 0 6px; }
 .shot-empty { border: 1px dashed rgba(143, 168, 255, 0.5); display: grid; place-items: center; text-align: center; color: var(--muted); }
 .shot figcaption { font-size: 0.85rem; margin-top: 8px; }
 .project-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 30px; }

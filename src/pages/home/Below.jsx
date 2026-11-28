@@ -207,7 +207,7 @@ function TicketArt() {
         <div className="ticket-main">
           <span className="mono">Admit one</span>
           <strong>TEDxISME</strong>
-          <span className="mono">Registration · Ticketing</span>
+          <span className="mono">Invisible Barriers · 28.11.26</span>
         </div>
         <div className="ticket-stub">
           <div className="qr">{cells.map((on, i) => <i key={i} className={on ? 'on' : ''} />)}</div>
