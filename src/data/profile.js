@@ -287,12 +287,12 @@ export const home = {
   services: [
     {
       id: 'data', title: 'Data & Code',
-      bullets: ['Python for cleaning, analysis & automation', 'SQL — joins, aggregations, querying', 'Repeatable scripts instead of manual steps'],
+      bullets: ['Python for cleaning, analysis & automation', 'SQL: joins, aggregations, querying', 'Repeatable scripts instead of manual steps'],
       text: 'Getting, shaping and querying data so the analysis starts from something trustworthy.',
     },
     {
       id: 'bi', title: 'BI & Visualisation',
-      bullets: ['Advanced Excel — lookups, pivots, models', 'Power BI — data models & DAX measures', 'Tableau — visual analytics (learning)', 'Interactive reports & dashboards'],
+      bullets: ['Advanced Excel: lookups, pivots, models', 'Power BI: data models & DAX measures', 'Tableau: visual analytics (learning)', 'Interactive reports & dashboards'],
       text: 'Turning tables into decisions: reports and dashboards someone can actually use.',
     },
     {
@@ -308,7 +308,7 @@ export const home = {
     },
     {
       id: 'web', title: 'Web & Event Technology',
-      bullets: ['Event website updates (TEDxISME)', 'Ticket email automation (Power Automate)', 'Live check-in for 143 attendees (Google Sheets)', 'This site — React, Three.js, Vite'],
+      bullets: ['Event website updates (TEDxISME)', 'Ticket email automation (Power Automate)', 'Live check-in for 143 attendees (Google Sheets)', 'This site: React, Three.js, Vite'],
       text: 'Building the tools around the analysis, from event check-in to this portfolio.',
       cta: { label: 'View the TEDxISME project', to: '/projects/tedxisme' },
     },
