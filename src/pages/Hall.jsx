@@ -3,6 +3,7 @@ import { useLocation, useNavigationType } from 'react-router-dom'
 import { animate } from 'animejs'
 import { companies } from '../data/companies'
 import { income, YEARS } from '../cases/nvidia/data'
+import { MSFT_PREVIEW } from '../cases/microsoft/preview'
 import { load, save } from '../lib/persist'
 import { live, kick } from '../lib/live'
 import { revealPage, useGo } from '../lib/nav'
@@ -16,6 +17,7 @@ import { pad2, rich } from '../templates/rich'
 /** Figures shown on a panel must come from a sourced case dataset. */
 const PREVIEW = {
   nvidia: { label: `Revenue, ${YEARS[0]}–${YEARS[YEARS.length - 1]} · USD`, values: YEARS.map((y) => ({ y, v: income[y].revenue })) },
+  microsoft: MSFT_PREVIEW,
 }
 
 /**
@@ -86,7 +88,7 @@ export default function Hall() {
             <div className="hall2-intro">
               <p className="h-kicker">Case studies</p>
               <h1 ref={head} className="h-giant hall2-title">{rich('The Analytics|*Hall*')}</h1>
-              <p className="hall2-lede">Company case studies built from primary filings. NVIDIA is open now; the rest are being researched.</p>
+              <p className="hall2-lede">Company case studies built from primary filings. NVIDIA and Microsoft are open now; the rest are being researched.</p>
               <p className="hall2-legend"><span><i className="dot" /> Case study live</span><span><i className="dot dot--hollow" /> In progress</span></p>
               <p className="hall2-tm mono">Company names and logos are trademarks of their respective owners, used only to identify the companies analysed.</p>
             </div>

@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { useStore } from '../lib/store'
 import { live, kick } from '../lib/live'
 import { load, save } from '../lib/persist'
 import { revealPage, useBack, useGo } from '../lib/nav'
@@ -32,7 +31,7 @@ export default function Workspace() {
     setMod(null)
     if (company?.caseStudy && caseStudies[companyId]) {
       caseStudies[companyId]()
-        .then((m) => { if (alive) { setMod(m); useStore.getState().setWsBars(m.bars) } })
+        .then((m) => { if (alive) setMod(m) })
         .catch((e) => alive && setError(e))
     }
     return () => { alive = false }
@@ -117,7 +116,9 @@ export default function Workspace() {
   const relevant = mod?.FILTERS_FOR?.[view] ?? []
 
   return (
-    <main className="ws">
+    <main className="ws" style={company.halo ? { '--halo': company.halo } : undefined}>
+      {/* backdrop: a faint glow in the company's brand colour, top-right corner */}
+      <div className="ws-halo" aria-hidden="true" />
       <header className="ws-top">
         <nav className="crumbs mono" aria-label="Breadcrumb">
           <button onClick={toHall}>Analytics Hall</button> <span aria-hidden="true">/</span> <span aria-current="page">{company.name}</span>

@@ -7,7 +7,7 @@ Live: **https://amankumar-analytics.vercel.app** (Vercel deploys every push to `
 | `/` | **Home.** Mosaic-portrait hero → About (bio + skill marquee) → Skills (numbered accordion) → Selected work → Contact (+ Extra skills tiles) |
 | `/analytics` | **Analytics.** How I work (Question → Data → Insight → Build, shown in the NVIDIA case) and every tool with evidence of where it was used |
 | `/hall` | **Analytics Hall.** Horizontal gallery: each company floats on a cloud of cubes under its solid 3D logo |
-| `/workspace/:companyId` | **Company dashboard** (live: `nvidia`) |
+| `/workspace/:companyId` | **Company dashboard** (live: `nvidia`, `microsoft`) |
 | `/projects/:projectId` | Project pages: `tedxisme`, `linux-lab`, `portfolio` |
 
 ## Run, build, publish
@@ -31,6 +31,8 @@ committed.
   dashed **"to add"** placeholders, so nothing unconfirmed is presented as fact.
 - **`src/data/companies.js`** — companies in the Hall. `caseStudy: true` highlights the company and opens its dashboard
   (register a loader in `caseStudies`; copy `src/cases/nvidia/` as the template).
+- **`src/cases/microsoft/data.js`** — the Microsoft case: revenue 1975–FY2026, net income, employees, R&D, market value, write-offs,
+  the 23 decisions (decision / what they saw / what it led to / outcome) and every source. Views in `src/cases/microsoft/index.jsx`.
 - **`src/cases/nvidia/data.js`** — every NVIDIA figure (USD millions, GAAP, FY22–FY26 + quarters) with sources; ratios and
   growth are computed from these raw values.
 - **Screenshots** for projects: `public/screenshots/your-file.png`, then `src: '/screenshots/your-file.png'` on the project.

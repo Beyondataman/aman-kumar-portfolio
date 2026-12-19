@@ -4,6 +4,7 @@ import { MotionRoot, Magnetic, EASE } from '../../motion/motion'
 import { useReveal, useSplitReveal } from '../../motion/anime'
 import { profile, home, isTodo } from '../../data/profile'
 import { income, YEARS } from '../../cases/nvidia/data'
+import { MSFT_PREVIEW } from '../../cases/microsoft/preview'
 import { rich, pad2 } from '../../templates/rich'
 import portraitUrl from '../../assets/aman-portrait.webp'
 import Extras from './Extras'
@@ -172,6 +173,7 @@ function WorkRow({ w, i, go }) {
 /** Generated artwork for each row (no screenshots needed). */
 function Media({ kind }) {
   if (kind === 'chart') return <ChartArt />
+  if (kind === 'chart-msft') return <MsftChartArt />
   if (kind === 'ticket') return <TicketArt />
   if (kind === 'terminal') return <TerminalArt />
   return <MosaicArt />
@@ -188,6 +190,25 @@ function ChartArt() {
             <span className="mono">${(income[y].revenue / 1000).toFixed(1)}B</span>
             <i />
             <em className="mono">{y}</em>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function MsftChartArt() {
+  const { values } = MSFT_PREVIEW
+  const max = Math.max(...values.map((d) => d.v))
+  return (
+    <div className="art art-chart">
+      <span className="art-label mono">MSFT · revenue, FY1986–FY2026 · every 5 years · USD</span>
+      <div className="art-bars">
+        {values.map((d, i) => (
+          <div key={d.y} className="art-bar" style={{ '--h': d.v / max, '--i': i }}>
+            <span className="mono">${d.v >= 10000 ? (d.v / 1000).toFixed(0) : (d.v / 1000).toFixed(1)}B</span>
+            <i />
+            <em className="mono">{d.y}</em>
           </div>
         ))}
       </div>

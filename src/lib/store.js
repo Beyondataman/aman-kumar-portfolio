@@ -15,10 +15,6 @@ export const useStore = create((set) => ({
   worlds: { hall: false, workspace: false },
   loadWorld: (name) => set((s) => (s.worlds[name] ? s : { worlds: { ...s.worlds, [name]: true } })),
 
-  // workspace backdrop: the company's revenue columns
-  wsBars: [],
-  setWsBars: (wsBars) => set({ wsBars }),
-
   // transition veil
   veil: false,
   setVeil: (veil) => set({ veil }),

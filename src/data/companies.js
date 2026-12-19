@@ -6,6 +6,7 @@
  *  caseStudy: true   -> highlighted island, opens /workspace/:id (needs a loader in caseStudies below)
  *  caseStudy: false  -> "In progress", does not open
  *  3D logo: src/assets/company-logos/<id>.svg (see README); colour: BRAND in src/three/HallWorld.jsx
+ *  halo:   brand colour of the faint glow behind the company's dashboard (.ws-halo)
  */
 export const companies = [
   {
@@ -13,6 +14,7 @@ export const companies = [
     name: 'NVIDIA',
     ticker: 'NVDA',
     sector: 'Semiconductors · Accelerated computing',
+    halo: '#76B900',
     description:
       'Designs GPUs, networking and full-stack accelerated-computing platforms used for AI data centers, gaming, professional visualisation and automotive.',
     caseStudy: true,
@@ -22,8 +24,9 @@ export const companies = [
     name: 'Microsoft',
     ticker: 'MSFT',
     sector: 'Software · Cloud',
+    halo: '#00A4EF',
     description: 'Enterprise and consumer software, the Azure cloud platform, productivity services, devices and gaming.',
-    caseStudy: false,
+    caseStudy: true,
   },
   {
     id: 'apple',
@@ -80,4 +83,5 @@ export const companyById = Object.fromEntries(companies.map((c) => [c.id, c]))
 /** Code-split loaders: a dashboard's data only downloads when that workspace opens. */
 export const caseStudies = {
   nvidia: () => import('../cases/nvidia/index.jsx'),
+  microsoft: () => import('../cases/microsoft/index.jsx'),
 }

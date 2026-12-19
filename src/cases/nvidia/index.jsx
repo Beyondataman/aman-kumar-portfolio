@@ -15,7 +15,6 @@ import {
 
 export const meta = D.meta
 export const years = D.YEARS
-export const bars = D.YEARS.map((y) => ({ label: y, value: D.income[y].revenue }))
 
 const { rows: ROWS, cagr: CAGR } = D.derived()
 const byYear = Object.fromEntries(ROWS.map((r) => [r.year, r]))

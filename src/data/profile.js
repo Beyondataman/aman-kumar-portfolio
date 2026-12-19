@@ -86,9 +86,9 @@ export const skillGroups = [
     caption: 'Asking the right question first',
     skills: [
       { id: 'stats', name: 'Statistical Analysis', level: 'applied', note: 'Descriptive and inferential statistics from a mathematics base.', evidence: [{ label: 'BSc Mathematics — Meerut College' }] },
-      { id: 'finance', name: 'Financial Analysis', level: 'learning', note: 'Reading filings, ratios, margins and growth.', evidence: [{ label: 'NVIDIA case study', to: '/hall' }] },
+      { id: 'finance', name: 'Financial Analysis', level: 'learning', note: 'Reading filings, ratios, margins and growth.', evidence: [{ label: 'NVIDIA case study', to: '/hall' }, { label: 'Microsoft case study', to: '/workspace/microsoft' }] },
       { id: 'market', name: 'Market Research', level: 'learning', note: 'Framing questions, sizing markets, synthesising sources.', evidence: TODO('A market-research piece you worked on') },
-      { id: 'ba', name: 'Business Analytics', level: 'practicing', note: 'Connecting data work to business outcomes.', evidence: [{ label: 'PGDM Business Analytics — ISME' }, { label: 'NVIDIA case study', to: '/hall' }] },
+      { id: 'ba', name: 'Business Analytics', level: 'practicing', note: 'Connecting data work to business outcomes.', evidence: [{ label: 'PGDM Business Analytics — ISME' }, { label: 'NVIDIA case study', to: '/hall' }, { label: 'Microsoft case study', to: '/workspace/microsoft' }] },
     ],
   },
 ]
@@ -234,7 +234,7 @@ export const projects = {
       { title: 'Lazy analytics', text: 'The Hall, the dashboards and the charting library load only when a visitor goes there.' },
       { title: 'Adaptive quality', text: 'Resolution and post-processing scale with measured frame rate; rendering pauses when nothing moves.' },
     ],
-    status: 'Live: first case study (NVIDIA) published.',
+    status: 'Live: two case studies (NVIDIA, Microsoft) published.',
     screenshots: [],
     links: { github: TODO('GitHub repository'), live: null },
   },
@@ -303,7 +303,7 @@ export const home = {
     {
       id: 'cases', title: 'Company Case Studies',
       bullets: ['Figures sourced from 10-Ks & results releases', 'Interactive dashboards per company', 'Methodology and sources shown with every view'],
-      text: 'The Analytics Hall: one company at a time, built from primary sources. NVIDIA is live; more are in progress.',
+      text: 'The Analytics Hall: one company at a time, built from primary sources. NVIDIA and Microsoft are live; more are in progress.',
       cta: { label: 'Open the Analytics Hall', to: '/hall' },
     },
     {
@@ -325,6 +325,9 @@ export const home = {
     { id: 'nvidia', to: '/hall', title: 'NVIDIA *case*', sub: 'From graphics to AI', media: 'chart',
       text: "An interactive case study of NVIDIA's FY22–FY26 growth — revenue mix, margins, geography and customer concentration — with every figure sourced from the company's filings.",
       links: [{ label: 'Analytics Hall', to: '/hall' }] },
+    { id: 'microsoft', to: '/workspace/microsoft', title: 'MICROSOFT *case*', sub: '50 years of decisions', media: 'chart-msft',
+      text: "Microsoft's growth from $16,005 of sales in 1975 to $331.8B in FY2026, explained through 23 decisions, including the expensive misses: what was decided, what the company saw, and what it led to. Every figure is sourced from filings.",
+      links: [{ label: 'Open the case', to: '/workspace/microsoft' }, { label: 'Analytics Hall', to: '/hall' }] },
     { id: 'tedxisme', to: '/projects/tedxisme', title: 'TEDxISME', sub: 'Ticketing & check-in', media: 'ticket',
       text: 'Event tech for TEDxISME 2026, "Invisible Barriers": automated Gold and Silver ticket emails, and a live check-in sheet that got 126 of 143 attendees through registration much faster than last year.',
       links: [{ label: 'Project details', to: '/projects/tedxisme' }] },
